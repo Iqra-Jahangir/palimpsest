@@ -170,6 +170,12 @@ class App {}
 async function main() {
   await init();
   const app = await NestFactory.create(App);
+  const corsOrigin = process.env.CORS_ORIGIN;
+  app.enableCors({
+    origin: corsOrigin ? corsOrigin.split(",").map((s) => s.trim()) : true,
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,

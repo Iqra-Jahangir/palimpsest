@@ -20,8 +20,10 @@ import { configureStore, createSlice } from "@reduxjs/toolkit";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
 
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+
 const api = async (path, body) => {
-  const r = await fetch("/" + path, {
+  const r = await fetch(`${API_BASE}/${path}`, {
     method: body ? "POST" : "GET",
     headers: {
       "Content-Type": "application/json",
