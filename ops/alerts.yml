@@ -1,0 +1,19 @@
+groups:
+  - name: palimpsest_alerts
+    rules:
+      - alert: LossOfRedundancy
+        expr: sum(up{job="palimpsest"}) < 2
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Loss of API replica redundancy"
+          description: "Fewer than 2 API replicas are up for 15s. Inspect docker compose ps and container logs; restart or redeploy the failed replica."
+      - alert: DegradedUserExperience
+        expr: histogram_quantile(0.95, sum by (le) (rate(palimpsest_http_seconds_bucket[2m]))) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Degraded user experience (p95 > 500ms)"
+          description: "95th percentile HTTP latency exceeded 500ms over 2m window. Inspect Redis cache hit ratio, PostgreSQL locks, and replica load."

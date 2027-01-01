@@ -1,0 +1,37 @@
+{
+  "version": "logit-2",
+  "kind": "logit",
+  "trainingInputs": "data/archive.json (batches 1..75 fit, 76..90 dev, 1..90 refit, 91..120 eval)",
+  "features": [
+    "bias",
+    "ink/100",
+    "fibres/100",
+    "gap/25"
+  ],
+  "transformations": {
+    "ink": "clamp(ink, 0, 100) / 100",
+    "fibres": "clamp(fibres, 0, 100) / 100",
+    "gap": "clamp(gap, 0, 25) / 25",
+    "probability": "clamp(sigmoid(w . x), 1e-9, 1 - 1e-9)"
+  },
+  "w": [
+    -2.7640619877006634,
+    3.7077839483069344,
+    3.340784472705612,
+    -2.2989336116049115
+  ],
+  "seed": 9377,
+  "command": "npm run train",
+  "brier": 0.1595927916975755,
+  "devBrier": {
+    "constant": 0.24509245541838098,
+    "logit": 0.18446771235046205,
+    "polyLogit": 0.1846026843255325
+  },
+  "evalBrier": {
+    "constant": 0.24363854595336043,
+    "logit": 0.1595927916975755,
+    "polyLogit": 0.1598371057995998
+  },
+  "trainingRows": 1620
+}
